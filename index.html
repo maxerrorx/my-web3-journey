@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web3 Community Advocate | Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom Tailwind Config & Styles -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'brand-primary': '#3b82f6', // blue-500
+            'brand-secondary': '#6366f1', // indigo-500
+            'base-900': '#0f172a', // slate-900
+            'base-800': '#1e293b', // slate-800
+            'base-700': '#334155', // slate-700
+            'base-100': '#f1f5f9', // slate-100
+            'base-300': '#cbd5e1', // slate-300
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--base-900, #0f172a);
+      color: var(--base-100, #f1f5f9);
+    }
+    .text-gradient {
+      background-image: linear-gradient(90deg, var(--brand-primary, #3b82f6), var(--brand-secondary, #6366f1));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 200% 100%;
+      animation: gradient-shift 8s ease-in-out infinite;
+    }
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* --- Scroll reveal system (accessible) --- */
+    .reveal { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    /* stagger helper: set via style="--d:0.1s" on element */
+    .reveal { transition-delay: var(--d, 0s); }
+
+    /* Floating blob background */
+    .blob {
+      filter: blur(70px);
+      opacity: .25;
+      animation: float 14s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-20px) translateX(10px) scale(1.05); }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .text-gradient { animation: none; }
+      .blob { animation: none; }
+      .reveal { transition: none; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Subtle animated background blobs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="blob absolute -top-24 -left-24 w-[28rem] h-[28rem] rounded-full bg-brand-secondary/40"></div>
+    <div class="blob absolute bottom-0 right-0 w-[32rem] h-[32rem] rounded-full bg-brand-primary/40"></div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-base-900/70 backdrop-blur-md border-b border-base-700/50 transition-colors">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo / Your Name -->
+        <div class="flex-shrink-0">
+          <a href="#home" class="text-2xl font-bold text-white"> My Web3 Journey </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex md:items-center md:space-x-8">
+          <a href="#journey" class="nav-link text-base-300 hover:text-white transition-colors duration-200">My Journey</a>
+          <a href="#contributions" class="nav-link text-base-300 hover:text-white transition-colors duration-200">Contributions</a>
+          <a href="#skills" class="nav-link text-base-300 hover:text-white transition-colors duration-200">Skills</a>
+          <a href="#contact" class="inline-flex items-center px-4 py-2 text-sm font-medium rounded-md text-white bg-brand-primary hover:bg-brand-primary/80 shadow transition-transform active:scale-95"> Contact Me </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-base-300 hover:text-white focus:outline-none transition-transform active:scale-95">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu (animated) -->
+    <div id="mobile-menu" class="hidden md:hidden origin-top transition-all duration-300 ease-out">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#journey" class="block px-3 py-2 rounded-md text-base font-medium text-base-300 hover:text-white hover:bg-base-800">My Journey</a>
+        <a href="#contributions" class="block px-3 py-2 rounded-md text-base font-medium text-base-300 hover:text-white hover:bg-base-800">Contributions</a>
+        <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-base-300 hover:text-white hover:bg-base-800">Skills</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-brand-primary hover:bg-brand-primary/80">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 md:pt-48 md:pb-32 flex items-center justify-center text-center px-4">
+      <div class="max-w-3xl mx-auto reveal">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight">
+          <span class="block">Web3 Community Advocate</span>
+          <span class="block text-gradient mt-2">& Technical Contributor</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-base-300 max-w-2xl mx-auto">
+          From testing products to supporting users. I help projects build strong, active, and informed communities.
+        </p>
+        <div class="mt-10 flex justify-center gap-4">
+          <a href="#contributions" class="inline-block bg-brand-primary hover:bg-brand-primary/80 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-transform transform hover:scale-105 will-change-transform"> My Contributions </a>
+          <a href="#journey" class="inline-block bg-base-700 hover:bg-base-700/80 text-white font-semibold py-3 px-8 rounded-lg shadow-lg transition-transform transform hover:scale-105 will-change-transform"> My Journey </a>
+        </div>
+        <!-- Scroll cue -->
+        <div class="mt-10 flex justify-center">
+          <div class="animate-bounce text-base-300" aria-hidden="true">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Journey (About) Section -->
+    <section id="journey" class="py-20 md:py-32 bg-base-800/50 px-4">
+      <div class="max-w-4xl mx-auto text-lg">
+        <div class="text-center reveal" style="--d:.05s">
+          <span class="text-sm font-semibold text-brand-primary uppercase">My Story</span>
+          <h2 class="text-3xl md:text-4xl font-bold mt-2">Why I'm Different</h2>
+        </div>
+        <div class="mt-10 text-base-300 space-y-6 text-left md:text-xl">
+          <p class="reveal" style="--d:.1s">
+            My passion for web3 started as a testnet user. I was fascinated by the technology and dedicated myself to exploring new projects, testing their features, and understanding what makes them work.
+          </p>
+          <p class="reveal" style="--d:.15s">
+            I quickly learned that a great product is only half the battle—a strong, safe, and supportive community is the other half.
+          </p>
+          <p class="reveal" style="--d:.2s">
+            I've spent hundreds of hours in Discords and Telegrams, not just as a user, but as a student. I provided detailed feedback, helped new users, and observed how the best moderators protect and grow their communities. I learned how to:
+          </p>
+          <ul class="list-disc list-inside space-y-2 reveal" style="--d:.25s">
+            <li>Welcome new members and guide them to the right resources.</li>
+            <li>Handle FUD (Fear, Uncertainty, Doubt) with facts and official links.</li>
+            <li>Protect the community by identifying and reporting scammers.</li>
+            <li>Keep the chat positive and focused on the project's goals.</li>
+          </ul>
+          <p class="reveal" style="--d:.3s">
+            I'm not just looking for a "mod role." I'm looking to apply my technical experience and community-first mindset to help a project I believe in succeed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Contributions (Portfolio) Section -->
+    <section id="contributions" class="py-20 md:py-32 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold">Community Contributions</h2>
+          <p class="text-lg text-base-300 mt-4 max-w-2xl mx-auto">
+            Here's how I've actively participated in and supported web3 projects.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger>
+          <!-- Card 1: Initia -->
+          <div class="group bg-base-800 rounded-lg shadow-xl overflow-hidden flex flex-col reveal hover:-translate-y-1 transition-transform" style="--d:.05s">
+            <div class="p-6 flex-grow">
+              <h3 class="text-2xl font-bold mb-2">Initia</h3>
+              <span class="inline-block bg-pink-500/20 text-pink-300 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-4">L1 & Modular Network</span>
+              <p class="text-base-300 text-base">
+                Focused on systematic product testing during the 8-week "The Initiation" incentivized testnet.
+              </p>
+              <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+                <li>Completed the full "Build-A-Jennie" questline.</li>
+                <li>Tested all core functions: swapping, staking, bridging, and minting.</li>
+                <li>Submitted detailed feedback on UI bugs and transaction delays to help the dev team.</li>
+              </ul>
+            </div>
+            <div class="p-6 bg-base-800/50">
+              <span class="text-sm font-semibold text-brand-primary">Role: Testnet Contributor</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Movement Labs -->
+          <div class="group bg-base-800 rounded-lg shadow-xl overflow-hidden flex flex-col reveal hover:-translate-y-1 transition-transform" style="--d:.15s">
+            <div class="p-6 flex-grow">
+              <h3 class="text-2xl font-bold mb-2">Movement Labs</h3>
+              <span class="inline-block bg-blue-500/20 text-blue-300 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-4">Modular L2</span>
+              <p class="text-base-300 text-base">
+                Participated in the "Building the Parthenon" testnet to stress-test the network.
+              </p>
+              <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+                <li>Focused on on-chain ("Spartan") quests and ecosystem dApps.</li>
+                <li>Stayed active in Discord to follow technical updates.</li>
+                <li>Answered common questions in chat about testnet tasks, reducing repetitive support tickets.</li>
+              </ul>
+            </div>
+            <div class="p-6 bg-base-800/50">
+              <span class="text-sm font-semibold text-brand-primary">Role: Early Contributor</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Bless Network -->
+          <div class="group bg-base-800 rounded-lg shadow-xl overflow-hidden flex flex-col reveal hover:-translate-y-1 transition-transform" style="--d:.25s">
+            <div class="p-6 flex-grow">
+              <h3 class="text-2xl font-bold mb-2">Bless Network</h3>
+              <span class="inline-block bg-green-500/20 text-green-300 text-xs font-semibold px-2.5 py-0.5 rounded-full mb-4">DePIN</span>
+              <p class="text-base-300 text-base">
+                Recognized as an early, supportive member of the community while contributing to the testnet.
+              </p>
+              <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+                <li>Earned the official <strong>"Blessed"</strong> role for active, helpful participation.</li>
+                <li>Ran a testnet node to contribute computing resources.</li>
+                <li>Helped users in Discord troubleshoot node setups and understand the "TIME" points system.</li>
+              </ul>
+            </div>
+            <div class="p-6 bg-base-800/50">
+              <span class="text-sm font-semibold text-brand-primary">Role: "Blessed" Community Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Skills Section -->
+    <section id="skills" class="py-20 md:py-32 bg-base-800/50 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <h2 class="text-3xl md:text-4xl font-bold">My Skills</h2>
+          <p class="text-lg text-base-300 mt-4 max-w-2xl mx-auto">
+            A combination of technical understanding and community management skills.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8" data-stagger>
+          <!-- Column 1: Platforms -->
+          <div class="bg-base-800 p-6 rounded-lg reveal hover:-translate-y-1 transition-transform" style="--d:.05s">
+            <div class="flex items-center">
+              <i data-lucide="message-square" class="w-8 h-8 text-brand-primary"></i>
+              <h4 class="text-2xl font-semibold ml-4">Platforms</h4>
+            </div>
+            <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+              <li>Discord</li>
+              <li>Telegram</li>
+              <li>X (Twitter)</li>
+              <li>Zealy / Galxe</li>
+              <li>Guild.xyz</li>
+            </ul>
+          </div>
+
+          <!-- Column 2: Core Skills -->
+          <div class="bg-base-800 p-6 rounded-lg reveal hover:-translate-y-1 transition-transform" style="--d:.15s">
+            <div class="flex items-center">
+              <i data-lucide="shield-check" class="w-8 h-8 text-brand-primary"></i>
+              <h4 class="text-2xl font-semibold ml-4">Core Mod Skills</h4>
+            </div>
+            <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+              <li>Technical User Support</li>
+              <li>FUD & Conflict De-escalation</li>
+              <li>Scam & Bot Prevention</li>
+              <li>Community Onboarding</li>
+              <li>Positive Engagement</li>
+              <li>Meme & Thread Creation</li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Technical Skills -->
+          <div class="bg-base-800 p-6 rounded-lg reveal hover:-translate-y-1 transition-transform" style="--d:.25s">
+            <div class="flex items-center">
+              <i data-lucide="terminal-square" class="w-8 h-8 text-brand-primary"></i>
+              <h4 class="text-2xl font-semibold ml-4">Technical Skills</h4>
+            </div>
+            <ul class="mt-4 list-disc list-inside text-base-300 space-y-2">
+              <li>Product & Testnet Analysis</li>
+              <li>Bug Reporting</li>
+              <li>Reading Documentation</li>
+              <li>Wallet & Transaction Troubleshooting</li>
+              <li>Basic Bot Command (MEE6, etc.)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-32 text-center px-4">
+      <div class="max-w-2xl mx-auto reveal">
+        <h2 class="text-3xl md:text-4xl font-bold">Let's Build Together</h2>
+        <p class="text-lg text-base-300 mt-4">
+          I'm actively looking for a project to dedicate my skills to. If you're looking for a passionate, technically-minded moderator to help grow your community, I'd love to talk.
+        </p>
+        </div>
+        <div class="flex justify-center items-center space-x-10 mt-10"><span class="text-xl font-semibold text-white mr-3">Contact me at →</span>
+          <!-- X (Twitter) Link -->
+          <a href="https://x.com/narutoversetobi" target="_blank" rel="noopener noreferrer" class="text-base-300 hover:text-brand-primary transition-colors" aria-label="Twitter">
+            <i data-lucide="twitter" class="w-10 h-10"></i>
+          </a>
+          <!-- Telegram Link -->
+          <a href="https://t.me/Unknownxzy0" target="_blank" rel="noopener noreferrer" class="text-base-300 hover:text-brand-primary transition-colors" aria-label="Telegram">
+            <i data-lucide="send" class="w-10 h-10"></i>
+          </a>
+          <!-- Discord Link -->
+          <a href="https://discord.com/users/828417335756324885" target="_blank" rel="noopener noreferrer" class="text-base-300 hover:text-brand-primary transition-colors" aria-label="Discord">
+            <svg class="w-10 h-10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.369A19.791 19.791 0 0 0 16.885 3c-.07.12-.152.281-.208.406a16.263 16.263 0 0 0-4.357 0c-.057-.125-.138-.286-.209-.405a19.736 19.736 0 0 0-3.432 1.369C5.533 9.293 4.77 14.06 5.114 18.757a19.9 19.9 0 0 0 3.998 2.033c.32-.444.602-.91.84-1.396a13.08 13.08 0 0 1-2.098-.994c.176-.13.347-.265.512-.404 4.08 1.903 8.508 1.903 12.554 0 .166.139.337.274.512.404-.667.39-1.37.72-2.098.994.238.486.52.952.84 1.396a19.9 19.9 0 0 0 3.998-2.033c.412-5.362-.7-10.076-2.955-14.388ZM9.5 15.5c-1.105 0-2-1.12-2-2.5s.895-2.5 2-2.5 2 1.12 2 2.5-.895 2.5-2 2.5Zm5 0c-1.105 0-2-1.12-2-2.5s.895-2.5 2-2.5 2 1.12 2 2.5-.895 2.5-2 2.5Z"/></svg>
+          </a>
+        </div>
+        
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-base-700/50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+      <p class="text-base-300 text-sm"> &copy; 2025 My Web3 Journey. Built to help build communities. </p>
+    </div>
+  </footer>
+
+  <!-- JS for Animations, Mobile Menu & Lucide Icons -->
+  <script>
+    // Render Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle with animation
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      } else {
+        mobileMenu.style.maxHeight = '0px';
+        setTimeout(() => mobileMenu.classList.add('hidden'), 280);
+      }
+      // Toggle icon
+      const icon = menuBtn.querySelector('i');
+      icon.setAttribute('data-lucide', isHidden ? 'x' : 'menu');
+      lucide.createIcons();
+    });
+
+    // Close menu when a link is clicked (mobile)
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.style.maxHeight = '0px';
+          setTimeout(() => mobileMenu.classList.add('hidden'), 280);
+          menuBtn.querySelector('i').setAttribute('data-lucide', 'menu');
+          lucide.createIcons();
+        }
+      });
+    });
+
+    // Scroll reveal using IntersectionObserver
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // If you only want to animate once
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+
+    revealEls.forEach((el, idx) => {
+      // Optional stagger via inline CSS var --d already set in markup
+      io.observe(el);
+    });
+
+    // Optional: add stagger to containers marked with data-stagger
+    document.querySelectorAll('[data-stagger]').forEach(container => {
+      const children = Array.from(container.children);
+      children.forEach((child, i) => {
+        if (!child.style.getPropertyValue('--d')) {
+          child.style.setProperty('--d', (i * 0.1) + 's');
+        }
+      });
+    });
+
+    // Change header background slightly on scroll for depth
+    const header = document.querySelector('header');
+    const onScroll = () => {
+      if (window.scrollY > 10) {
+        header.classList.add('bg-base-900/90');
+      } else {
+        header.classList.remove('bg-base-900/90');
+      }
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+  </script>
+</body>
+</html>
